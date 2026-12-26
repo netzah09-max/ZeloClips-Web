@@ -61,7 +61,7 @@ async function launchStudio(id) {
 }
 openStudio.onclick = () => launchStudio();
 notice.textContent =
-  "Sign in to generate AI clips. Only import videos you have permission to use.";
+  "Only import videos you have permission to use.";
 $("#import").textContent = "Generate Clips";
 if (local && /^#yt=[\w-]{11}$/.test(location.hash)) {
   linkField.value = "https://www.youtube.com/watch?v=" + location.hash.slice(4);
@@ -206,7 +206,7 @@ document.addEventListener("click", (e) => {
       ? "<h2>Settings</h2><label>Default aspect ratio<select>" +
         $("#layout").innerHTML +
         "</select></label><br>"
-      : "<h2>Quick guide</h2><p>Choose a video, set the start and end in seconds, then export and download your MP4 before closing this tab. Layouts use a center crop. Smaller files work best on mobile.</p><p>This browser edition supports manual editing. For AI generation, paste an authorized YouTube link or choose Open AI studio. Sign in and confirm your settings before starting. The AI studio is available while the host is online.</p>") +
+      : "<h2>Quick guide</h2><p>Choose a video, set the start and end in seconds, then export and download your MP4 before closing this tab. Layouts use a center crop. Smaller files work best on mobile.</p><p>This browser edition supports manual editing. For AI generation, paste an authorized YouTube link or choose Open AI studio. Confirm your settings before starting. The AI studio is available while the host is online.</p>") +
     '<button class="primary" onclick="modal.close()">Done</button>';
   if (modal.querySelector("select")) {
     let s = modal.querySelector("select");
