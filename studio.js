@@ -23,6 +23,46 @@ const local = location.hostname === "127.0.0.1",
   notice = $("#notice"),
   linkField = $("#url");
 $("#guide").onclick = () => $("header a").click();
+let studio;
+const openStudio = document.createElement("button");
+openStudio.className = "primary";
+openStudio.style.margin = "10px auto";
+openStudio.textContent = "Open AI studio";
+notice.after(openStudio);
+const statusLine = document.createElement("p");
+statusLine.style.cssText = "text-align:center;font-size:13px;margin:10px";
+openStudio.after(statusLine);
+async function findStudio() {
+  try {
+    const r = await fetch(
+      "https://raw.githubusercontent.com/netzah09-max/ZeloClips-Web/main/host.json?t=" +
+        Date.now(),
+      { cache: "no-store" },
+    );
+    const data = await r.json();
+    if (
+      /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(data.url) &&
+      Date.now() < data.until
+    )
+      return data.url;
+  } catch {}
+  return null;
+}
+const offline =
+  "The AI host is offline. You can still upload and trim a video in this browser.";
+async function launchStudio(id) {
+  statusLine.textContent = "Checking AI studio availability…";
+  studio = await findStudio();
+  if (!studio) {
+    statusLine.textContent = offline;
+    return;
+  }
+  location.assign(studio + (id ? "/?yt=" + id + "#new" : "/#new"));
+}
+openStudio.onclick = () => launchStudio();
+notice.textContent =
+  "Sign in to generate AI clips. Only import videos you have permission to use.";
+$("#import").textContent = "Generate Clips";
 if (local && /^#yt=[\w-]{11}$/.test(location.hash)) {
   linkField.value = "https://www.youtube.com/watch?v=" + location.hash.slice(4);
   notice.textContent =
@@ -43,14 +83,7 @@ $("#youtube").onsubmit = async (e) => {
   }
   const id = match[1];
   if (!local) {
-    notice.textContent =
-      "Continue in the local ZeloClips tab. If it cannot connect, start ZeloClips on this PC or upload the original video.";
-    window.open(
-      "http://127.0.0.1:3180/studio/#yt=" + id,
-      "_blank",
-      "noopener,noreferrer",
-    );
-    return;
+    return launchStudio(id);
   }
   $("#import").disabled = $("#choose").disabled = true;
   notice.textContent = "Importing from YouTube… Keep this tab open.";
@@ -173,7 +206,7 @@ document.addEventListener("click", (e) => {
       ? "<h2>Settings</h2><label>Default aspect ratio<select>" +
         $("#layout").innerHTML +
         "</select></label><br>"
-      : "<h2>Quick guide</h2><p>Choose a video, set the start and end in seconds, then export and download your MP4 before closing this tab. Layouts use a center crop. Smaller files work best on mobile.</p><p>This browser edition supports manual editing. Paste an authorized YouTube link and continue in the local tab on this PC. AI processing requires the server edition and an API key.</p>") +
+      : "<h2>Quick guide</h2><p>Choose a video, set the start and end in seconds, then export and download your MP4 before closing this tab. Layouts use a center crop. Smaller files work best on mobile.</p><p>This browser edition supports manual editing. For AI generation, paste an authorized YouTube link or choose Open AI studio. Sign in and confirm your settings before starting. The AI studio is available while the host is online.</p>") +
     '<button class="primary" onclick="modal.close()">Done</button>';
   if (modal.querySelector("select")) {
     let s = modal.querySelector("select");
