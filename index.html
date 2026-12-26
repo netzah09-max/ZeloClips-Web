@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ZeloClips — Video studio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="icons.js"></script>
+  </head>
+  <body>
+    <aside>
+      <a href="#home" class="brand"
+        ><svg width="38" height="38" viewBox="0 0 40 40">
+          <defs>
+            <linearGradient id="z" x2=".7" y2="1">
+              <stop stop-color="#e2c9ff" />
+              <stop offset=".49" stop-color="#ac79ff" />
+              <stop offset="1" stop-color="#7233fa" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#z)"
+            d="M6 4H33Q40 4 35 10L14 31H22L29 24H39L29 35Q27 37 23 37H5Q-1 37 3 31L24 10H17L10 17H0Z"
+          /></svg
+        >ZeloClips</a
+      >
+      <a class="primary new" href="#new"
+        ><i data-lucide="plus"></i> New Project</a
+      >
+      <nav></nav>
+      <footer>
+        <a href="#settings"><i data-lucide="settings"></i>Settings</a
+        ><a href="#help"><i data-lucide="circle-help"></i>Help & Support</a>
+      </footer>
+    </aside>
+    <header>
+      <button class="mobile" onclick="document.body.classList.toggle('open')">
+        <i data-lucide="menu"></i></button
+      ><strong id="crumb">Home</strong><span class="grow"></span
+      ><a href="#help"><i data-lucide="book-open"></i>Quick guide</a
+      ><a href="#settings" class="avatar">Z</a>
+    </header>
+    <main></main>
+    <dialog></dialog>
+    <div id="toast" hidden></div>
+
+    <script src="app.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>
