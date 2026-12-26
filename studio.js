@@ -35,7 +35,7 @@ openStudio.after(statusLine);
 async function findStudio() {
   try {
     const r = await fetch(
-      "https://raw.githubusercontent.com/netzah09-max/ZeloClips-Web/main/host.json?t=" +
+      "./host.json?t=" +
         Date.now(),
       { cache: "no-store" },
     );
@@ -215,3 +215,4 @@ document.addEventListener("click", (e) => {
   }
   modal.showModal();
 });
+
